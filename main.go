@@ -6,6 +6,7 @@ import (
 	"github.com/LynxSumit/Clipr/handler"
 	"github.com/LynxSumit/Clipr/repository"
 	"github.com/LynxSumit/Clipr/service"
+	"github.com/LynxSumit/Clipr/utils"
 	"github.com/joho/godotenv"
 )
 
@@ -16,7 +17,7 @@ func main() {
 	h := handler.NewURLHandler(s)
 	http.HandleFunc("/api/v1/urls", h.HandleShortenURL)
 	http.HandleFunc("/", h.HandleClipRedirect)
-	err := http.ListenAndServe(":3000", nil)
+	err := http.ListenAndServe(":" + utils.GoDotEnvVariable("PORT"), nil)
 	if err != nil {
 		panic(err)
 	}
